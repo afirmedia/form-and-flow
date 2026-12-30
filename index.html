@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Form &amp; Flow — Pilates &amp; Yoga Studio</title>
+<meta name="claude:search" content="Form & Flow is a self-playing film site for a pilates and yoga studio. A welcome film leads into a studio tour of reformer, mat and aerial yoga, then arch-shaped class cards and a four-step booking flow.">
+<meta name="theme-color" content="#713E43">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="s-1">
+<header id="nav">
+  <a class="mark" href="#" id="mark">FORM <i>&amp;</i> FLOW</a>
+  <nav class="pips" id="pips" aria-label="Sections"></nav>
+  <button class="bookbtn" id="bookTop">Book a class</button>
+</header>
+
+<main id="stage">
+  <!-- 1 WELCOME -->
+  <section class="scene on" id="sc1">
+    <video id="vw" muted playsinline preload="auto" poster="poster_welcome.webp"><source src="welcome.mp4" type="video/mp4"></video>
+    <div class="vshade"></div>
+    <div class="welcome">
+      <h1><span class="l a">You’re here.</span><span class="l b">Welcome.</span></h1>
+      <p class="l c">to Form <i>&amp;</i> Flow — pilates &amp; yoga, made unhurried.</p>
+    </div>
+  </section>
+
+  <!-- 2 TOUR -->
+  <section class="scene" id="sc2">
+    <video id="vt" muted playsinline preload="auto" poster="poster_tour.webp"><source src="tour.mp4" type="video/mp4"></video>
+    <div class="vshade lite"></div>
+    <div class="cap" id="cap"><span id="capNo">01</span><h2 id="capTitle">Reformer Pilates</h2><p id="capSub">Spring, stretch, strengthen.</p></div>
+    <p class="mat" id="matNote"><span>Your mat is here,<br>waiting.</span><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M4 6C40 4 80 20 108 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M92 54l17 8 2-19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+    <div class="tprog" id="tprog"><b></b><b></b><b></b></div>
+  </section>
+
+  <!-- 3 CLASSES -->
+  <section class="scene" id="sc3">
+    <div class="marq" aria-hidden="true"><div id="marq">REFORMER ✦ MAT ✦ YOGA ✦ BALL FLOW ✦ REFORMER ✦ MAT ✦ YOGA ✦ BALL FLOW ✦ </div></div>
+    <div class="chead"><p class="eb">The classes</p><h2>Find your <em>flow.</em></h2><p class="cs">Four ways to move. Pick one and we’ll hold your mat.</p></div>
+    <div class="arches" id="arches"></div>
+    <p class="fine">Class details and times are samples — edit them in main.js.</p>
+  </section>
+
+  <!-- 4 BOOKING -->
+  <section class="scene" id="sc4">
+    <div class="bg4"></div>
+    <div class="bk">
+      <div class="bk-img"><div class="archimg"><img src="ball.webp" alt="" draggable="false"></div><div class="round"><img src="core.webp" alt="" draggable="false"></div></div>
+      <div class="bk-card">
+        <div class="steps" id="steps"><b class="on">1</b><b>2</b><b>3</b></div>
+        <div class="pane on" data-p="1">
+          <p class="eb dk">Step 1</p><h3>Choose your class</h3>
+          <div class="opts" id="optClass"></div>
+          <button class="next" data-go="2">Choose a time →</button>
+        </div>
+        <div class="pane" data-p="2">
+          <p class="eb dk">Step 2</p><h3>Pick a day &amp; time</h3>
+          <div class="days" id="days"></div>
+          <div class="times" id="times"></div>
+          <div class="row2"><button class="back" data-go="1">← Back</button><button class="next" data-go="3">Your details →</button></div>
+        </div>
+        <div class="pane" data-p="3">
+          <p class="eb dk">Step 3</p><h3>Almost there</h3>
+          <p class="sum" id="sum"></p>
+          <form id="form" novalidate>
+            <label>Name<input name="name" autocomplete="name" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Phone <small>(optional)</small><input name="phone" type="tel" autocomplete="tel"></label>
+            <label class="chk"><input type="checkbox" name="first"> It’s my first class</label>
+            <p class="err" id="err" hidden></p>
+            <div class="row2"><button type="button" class="back" data-go="2">← Back</button><button class="next" type="submit">Reserve my mat</button></div>
+          </form>
+        </div>
+        <div class="pane" data-p="4">
+          <div class="ticket">
+            <p class="eb dk">Reserved</p><h3 id="tHead">Your mat is here, waiting.</h3>
+            <dl id="tDl"></dl>
+            <a class="next wa" id="wa" hidden target="_blank" rel="noopener">Confirm on WhatsApp</a>
+            <p class="fine2" id="tNote"></p>
+            <button class="back" id="again">Book another</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="ctrls"><button id="pause" aria-label="Pause">❚❚</button><button id="snd">Sound off</button></div>
+<button class="tap" id="tap" hidden>▶ Tap to play</button>
+<script src="main.js"></script>
+</body>
+</html>
